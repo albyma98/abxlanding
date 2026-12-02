@@ -1,0 +1,84 @@
+---
+import Layout from './Layout.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  image: { src: string; alt: string; width: number; height: number };
+  article?: boolean;
+  schema?: Record<string, unknown>;
+  preview?: boolean;
+}
+
+const { title, description, image, article, schema, preview } = Astro.props;
+const canonical = new URL(Astro.url.pathname.replace(/\/$/, ''), Astro.site).href;
+const imageUrl = new URL(image.src, Astro.site).href;
+const structuredData = schema && JSON.stringify(schema).replace(/</g, '\\u003c');
+const onTalksIndex = Astro.url.pathname.replace(/\/$/, '') === '/talks';
+const onParticipationPage = Astro.url.pathname.replace(/\/$/, '') === '/talks/partecipa';
+---
+
+<Layout {title} {description}>
+  <Fragment slot="head">
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content={article ? 'article' : 'website'} />
+    <meta property="og:site_name" content="ABX Talks" />
+    <meta property="og:locale" content="it_IT" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={imageUrl} />
+    <meta property="og:image:alt" content={image.alt} />
+    <meta property="og:image:width" content={String(image.width)} />
+    <meta property="og:image:height" content={String(image.height)} />
+    {preview && <meta name="robots" content="noindex, nofollow" />}
+    {structuredData && !preview && (
+      <script type="application/ld+json" set:html={structuredData} />
+    )}
+  </Fragment>
+
+  <div class="editorial flex min-h-screen flex-col bg-brand-white text-brand-navy">
+    <a class="sr-only focus:not-sr-only focus:absolute focus:z-10 focus:bg-brand-white focus:p-3" href="#contenuto">
+      Vai al contenuto
+    </a>
+    <header class="border-b border-brand-navy/15">
+      <nav class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-3 px-5 py-5 sm:px-8" aria-label="Navigazione ABX Talks">
+        <a href="/talks" class="whitespace-nowrap font-display text-2xl font-semibold tracking-tight sm:text-3xl">
+          ABX Talks<span class="ml-1 inline-block size-1.5 rounded-full bg-brand-green" aria-hidden="true"></span>
+        </a>
+        <div class="flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium sm:gap-x-8">
+          <a href="/talks#episodi" aria-current={onTalksIndex ? 'location' : undefined}>Episodi</a>
+          <a href="/talks/partecipa" aria-current={onParticipationPage ? 'page' : undefined}>Partecipa</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="contenuto" class="grow" tabindex="-1">
+      <slot />
+    </main>
+
+    <footer class="border-t border-brand-navy/15">
+      <p class="mx-auto max-w-6xl px-5 py-7 text-sm sm:px-8">
+        <a class="underline decoration-brand-navy/35 underline-offset-4" href="/">ABX Talks è un progetto di ArenaBoostX</a>
+      </p>
+    </footer>
+  </div>
+</Layout>
+
+<style>
+  .editorial {
+    --color-brand-navy: #061937;
+    --color-brand-green: #00c897;
+  }
+
+  .editorial :global(a:focus-visible) {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+  }
+
+  .editorial nav a:hover,
+  .editorial nav a[aria-current] {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+</style>
