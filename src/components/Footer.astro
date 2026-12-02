@@ -1,9 +1,11 @@
 ---
+const home = Astro.url.pathname === '/' ? '' : '/';
+
 const platformLinks = [
-  { label: 'Soluzione', href: '#soluzione' },
-  { label: 'I numeri', href: '#numeri' },
-  { label: 'Come funziona', href: '#come-funziona' },
-  { label: 'Parliamone', href: '#contatti' },
+  { label: 'Soluzione', href: `${home}#soluzione` },
+  { label: 'I numeri', href: `${home}#numeri` },
+  { label: 'Come funziona', href: `${home}#come-funziona` },
+  { label: 'Parliamone', href: `${home}#contatti` },
 ];
 
 const legalLinks = [
