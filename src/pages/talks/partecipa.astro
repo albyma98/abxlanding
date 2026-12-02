@@ -1,0 +1,62 @@
+---
+import TalksLayout from '../../layouts/TalksLayout.astro';
+
+const title = 'Partecipa ad ABX Talks';
+const description = 'Cosa aspettarti da un’intervista ABX Talks: circa 20 minuti in videochiamata, revisione prima della pubblicazione e nessun impegno commerciale.';
+const image = { src: '/talks/og-partecipa.png', alt: 'ABX Talks. Partecipa all’intervista.', width: 1200, height: 630 };
+const principles = [
+  ['Indipendenza', 'Le scelte editoriali seguono l’interesse del tema e del pubblico.'],
+  ['Rispetto dell’ospite', 'Presentiamo ruolo, parole e contesto con cura.'],
+  ['Niente pitch', 'Durante l’intervista non facciamo proposte commerciali.'],
+  ['Fatti verificati', 'Verifichiamo le informazioni fattuali prima di pubblicarle.'],
+  ['Diritto di rettifica', 'Puoi segnalarci anche dopo la pubblicazione un errore o un passaggio da chiarire.'],
+];
+---
+
+<TalksLayout {title} {description} {image}>
+  <article class="mx-auto max-w-6xl px-5 py-12 sm:px-8 sm:py-16 lg:py-20">
+    <header class="max-w-3xl">
+      <div class="mb-6 h-1 w-12 bg-brand-green" aria-hidden="true"></div>
+      <h1 class="text-[clamp(2.5rem,6.6vw,4.75rem)] leading-[1.04] font-semibold tracking-tight">Partecipa ad ABX Talks</h1>
+      <p class="mt-5 text-lg leading-relaxed sm:text-xl">
+        ABX Talks è un progetto editoriale di ArenaBoostX. Partecipare non comporta alcun impegno commerciale.
+      </p>
+    </header>
+
+    <div class="mt-10 grid items-start gap-8 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:gap-12">
+      <section aria-labelledby="format-title">
+        <h2 id="format-title" class="text-3xl font-semibold tracking-tight">Cosa aspettarti</h2>
+        <dl class="mt-4 divide-y divide-brand-navy/15 border-y border-brand-navy/15 leading-relaxed">
+          <div class="py-4">
+            <dt class="font-semibold">La conversazione</dt>
+            <dd class="mt-1">Ci incontriamo in videochiamata per circa 20 minuti. Parliamo del tuo lavoro, delle scelte che fai e di ciò che hai imparato sullo sport italiano.</dd>
+          </div>
+          <div class="py-4">
+            <dt class="font-semibold">I contenuti</dt>
+            <dd class="mt-1">Dall’intervista ricaviamo brevi video, caroselli e citazioni per Instagram e LinkedIn.</dd>
+          </div>
+          <div class="py-4">
+            <dt class="font-semibold">La revisione</dt>
+            <dd class="mt-1">Riceverai i contenuti almeno 5 giorni lavorativi prima della pubblicazione e potrai chiedere modifiche o rinunciare.</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="rounded-xl bg-brand-navy px-5 py-6 text-brand-white sm:p-7" aria-labelledby="charter-title">
+        <h2 id="charter-title" class="text-3xl font-semibold tracking-tight">Carta editoriale</h2>
+        <ol class="mt-4 list-decimal space-y-3 pl-5 leading-relaxed marker:font-semibold marker:text-brand-green">
+          {principles.map(([name, text]) => <li><strong>{name}.</strong> {text}</li>)}
+        </ol>
+      </section>
+    </div>
+
+    <div class="mt-10 flex flex-wrap items-center gap-x-6 gap-y-4">
+      <a href="mailto:alberto@arenaboostx.com" class="rounded-md bg-brand-green px-4 py-3 font-semibold hover:bg-brand-green/80">Scrivi ad alberto@arenaboostx.com</a>
+      <a href="/chi-sono" class="font-semibold underline underline-offset-4">Chi c’è dietro</a>
+    </div>
+
+    {import.meta.env.DEV && (
+      <p class="mt-8 border-l-4 border-brand-green pl-4">TODO · Liberatoria per l’uso di immagine e voce: testo da definire</p>
+    )}
+  </article>
+</TalksLayout>

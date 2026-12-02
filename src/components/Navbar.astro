@@ -1,4 +1,5 @@
 ---
+const home = Astro.url.pathname === '/' ? '' : '/';
 ---
 
 <header
@@ -17,11 +18,11 @@
       <img src="/logo.svg" alt="ArenaBoostX" class="h-7 w-auto md:h-9" />
     </a>
 
-    <div class="hidden items-center gap-10 md:flex">
-      <ul class="flex items-center gap-8">
+    <div class="hidden items-center gap-5 md:flex lg:gap-10">
+      <ul class="flex items-center gap-4 lg:gap-8">
         <li>
           <a
-            href="#soluzione"
+            href={`${home}#soluzione`}
             class="rounded-md text-sm font-medium text-brand-navy/80 transition-colors hover:text-brand-navy focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-green focus-visible:ring-offset-4"
           >
             Soluzione
@@ -29,7 +30,7 @@
         </li>
         <li>
           <a
-            href="#come-funziona"
+            href={`${home}#come-funziona`}
             class="rounded-md text-sm font-medium text-brand-navy/80 transition-colors hover:text-brand-navy focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-green focus-visible:ring-offset-4"
           >
             Come funziona
@@ -37,15 +38,23 @@
         </li>
         <li>
           <a
-            href="#contatti"
+            href={`${home}#contatti`}
             class="rounded-md text-sm font-medium text-brand-navy/80 transition-colors hover:text-brand-navy focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-green focus-visible:ring-offset-4"
           >
             Contatti
           </a>
         </li>
+        <li>
+          <a
+            href="/talks"
+            class="rounded-md text-sm font-medium text-brand-navy/80 transition-colors hover:text-brand-navy focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-green focus-visible:ring-offset-4"
+          >
+            Talks
+          </a>
+        </li>
       </ul>
       <a
-        href="#contatti"
+        href={`${home}#contatti`}
         class="inline-flex items-center justify-center rounded-lg bg-brand-green px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-all hover:bg-[#00b285] hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-green focus-visible:ring-offset-2"
       >
         Parliamone
@@ -109,21 +118,21 @@
     aria-label="Navigazione mobile"
   >
     <a
-      href="#soluzione"
+      href={`${home}#soluzione`}
       data-mobile-link
       class="font-display text-3xl font-semibold text-brand-navy"
     >
       Soluzione
     </a>
     <a
-      href="#come-funziona"
+      href={`${home}#come-funziona`}
       data-mobile-link
       class="font-display text-3xl font-semibold text-brand-navy"
     >
       Come funziona
     </a>
     <a
-      href="#contatti"
+      href={`${home}#contatti`}
       data-mobile-link
       class="font-display text-3xl font-semibold text-brand-navy"
     >
@@ -131,7 +140,15 @@
     </a>
 
     <a
-      href="#contatti"
+      href="/talks"
+      data-mobile-link
+      class="font-display text-3xl font-semibold text-brand-navy"
+    >
+      Talks
+    </a>
+
+    <a
+      href={`${home}#contatti`}
       data-mobile-link
       class="mt-6 inline-flex w-full items-center justify-center rounded-lg bg-brand-green px-6 py-4 text-base font-semibold text-white shadow-sm transition-colors hover:bg-[#00b285]"
     >

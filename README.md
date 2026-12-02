@@ -41,3 +41,9 @@ All commands are run from the root of the project, from a terminal:
 ## 👀 Want to learn more?
 
 Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+
+## Pubblicare un episodio di ABX Talks
+
+1. Crea `src/content/talks/nome-episodio.md` con un nome in minuscolo e trattini. Il nome diventa lo slug. `partecipa` è riservato. Salva la copertina nella stessa cartella o sotto `src/assets/`.
+2. Nel frontmatter compila `titolo`, `descrizione`, `ospite`, `ruolo`, `organizzazione`, `urlOrganizzazione` (HTTPS), `sport`, `data` (stringa tra virgolette in formato `AAAA-MM-GG`), `durataMinuti`, `citazione`, `puntiChiave` (lista da 3 a 5), `immagine` (percorso relativo al Markdown) e `testoAlternativo`. Aggiungi almeno uno tra `instagram`, `linkedin` e `youtube` per la pubblicazione. Carica una copertina locale, idealmente da 1200 × 630 px.
+3. Usa `stato: bozza` e `consensoOspite: false` mentre lavori. Con `npm run dev`, puoi aprire direttamente `/talks/nome-episodio`. Dopo la revisione e il consenso dell’ospite, imposta `stato: pubblicato` e `consensoOspite: true` ed esegui `npm run build`.

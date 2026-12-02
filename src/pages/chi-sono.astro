@@ -1,0 +1,33 @@
+---
+import TalksLayout from '../layouts/TalksLayout.astro';
+
+const title = 'Alberto Marra — Chi c’è dietro ABX Talks';
+const description = 'Alberto Marra, ex centrale di Serie A3 e sviluppatore autodidatta, è il fondatore di ArenaBoostX e l’ideatore di ABX Talks.';
+const image = { src: '/talks/og-talks.png', alt: 'ABX Talks. Le persone che costruiscono lo sport.', width: 1200, height: 630 };
+---
+
+<TalksLayout {title} {description} {image}>
+  <article class="mx-auto max-w-3xl px-5 py-12 leading-relaxed sm:px-8 sm:py-16 lg:py-20">
+    <header>
+      <div class="mb-6 h-1 w-12 bg-brand-green" aria-hidden="true"></div>
+      <h1 class="text-[clamp(2.5rem,6.6vw,4.75rem)] leading-[1.04] font-semibold tracking-tight">Alberto Marra</h1>
+      <p class="mt-5 text-lg sm:text-xl">Sono un ex centrale di pallavolo in Serie A3 e uno sviluppatore. Ho iniziato a programmare da autodidatta a 12 anni.</p>
+    </header>
+
+    <section class="mt-8 border-t border-brand-navy/15 pt-6" aria-labelledby="about-abx">
+      <h2 id="about-abx" class="text-2xl font-semibold tracking-tight">Perché ArenaBoostX</h2>
+      <p class="mt-2">Ho creato ArenaBoostX per aiutare i club sportivi a coinvolgere i tifosi durante e dopo le partite e a misurare il valore delle iniziative con gli sponsor.</p>
+    </section>
+
+    <section class="mt-7 border-t border-brand-navy/15 pt-6" aria-labelledby="about-talks">
+      <h2 id="about-talks" class="text-2xl font-semibold tracking-tight">Perché ABX Talks</h2>
+      <p class="mt-2">Ho creato ABX Talks per raccontare lo sport attraverso le persone che lo costruiscono, anche lontano dal campo. Nelle interviste diamo spazio al loro lavoro, alle loro decisioni e a ciò che hanno imparato.</p>
+    </section>
+
+    <a href="/talks/partecipa" class="mt-8 inline-block font-semibold underline underline-offset-4">Come partecipare ad ABX Talks</a>
+
+    {import.meta.env.DEV && (
+      <p class="mt-8 border-l-4 border-brand-green pl-4">TODO · Aggiungere una foto e il racconto personale di come sono nati ArenaBoostX e ABX Talks.</p>
+    )}
+  </article>
+</TalksLayout>
